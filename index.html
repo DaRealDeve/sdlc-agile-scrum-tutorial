@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project 2: Interactive SDLC, Agile & Scrum Tutorial — Group 14</title>
+<style>
+  :root {
+    --ink: #14162B;
+    --berry: #8F1C5E;
+    --cream-top: #E6DFD3;
+    --cream-bot: #FAF6EE;
+    --cyan: #58DFCE;
+    --yellow: #FFE047;
+    --pink: #FF73B8;
+    --lime: #9CE632;
+    --purple: #BA9EFF;
+    --coral: #FF8A8A;
+    --white: #FFFFFF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Georgia, 'New York', serif;
+    color: var(--ink);
+    background: linear-gradient(180deg, var(--cream-top) 0%, var(--cream-bot) 30%, var(--cream-bot) 100%);
+    min-height: 100vh;
+    padding: 24px 16px 64px;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1060px; margin: 0 auto; }
+  .eyebrow {
+    font-family: Menlo, Monaco, monospace;
+    font-size: 13px; font-weight: 700; letter-spacing: 2.2px;
+    color: var(--berry); text-transform: uppercase; margin-bottom: 6px;
+  }
+  h1, h2, h3 {
+    font-family: 'Avenir Next', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 800; color: var(--ink); letter-spacing: -0.4px;
+  }
+  h1 { font-size: clamp(28px, 4vw, 42px); margin-bottom: 10px; }
+  h2 { font-size: clamp(22px, 3vw, 30px); margin-bottom: 14px; }
+  .card {
+    background: var(--white);
+    border: 3px solid var(--ink);
+    border-radius: 16px;
+    box-shadow: 6px 6px 0 var(--ink);
+    padding: 20px 22px;
+    margin-bottom: 24px;
+  }
+  .bg-yellow { background: var(--yellow); }
+  .bg-cyan { background: var(--cyan); }
+  .bg-pink { background: var(--pink); }
+  .bg-lime { background: var(--lime); }
+  .bg-purple { background: var(--purple); }
+  .bg-coral { background: var(--coral); }
+
+  .nav-pills { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 26px; }
+  .btn {
+    font-family: Menlo, monospace; font-size: 13px; font-weight: 700;
+    border: 2.5px solid var(--ink); border-radius: 999px;
+    padding: 8px 16px; background: var(--white); color: var(--ink);
+    box-shadow: 3px 3px 0 var(--ink); cursor: pointer; text-decoration: none;
+  }
+  .btn:focus-visible, .flip-card:focus-visible, .opt-btn:focus-visible, .mini-btn:focus-visible {
+    outline: 3px solid var(--berry); outline-offset: 2px;
+  }
+
+  .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 14px; }
+
+  /* Keyboard-accessible Flip Cards (real <button>) */
+  .flip-card {
+    text-align: left; font: inherit; color: var(--ink);
+    border: 2.5px solid var(--ink); border-radius: 14px;
+    box-shadow: 4px 4px 0 var(--ink); padding: 16px;
+    cursor: pointer; min-height: 162px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .flip-tag { font-family: Menlo, monospace; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+  .flip-title { font-family: 'Avenir Next', sans-serif; font-size: 18px; font-weight: 800; margin: 6px 0; }
+  .flip-hint { font-family: Menlo, monospace; font-size: 11px; opacity: 0.8; margin-top: 8px; }
+
+  /* Sprint Board */
+  .board-col {
+    border: 2.5px solid var(--ink); border-radius: 14px; padding: 14px;
+    background: #F4EFE6; min-height: 220px;
+  }
+  .story {
+    background: var(--white); border: 2px solid var(--ink); border-radius: 10px;
+    padding: 10px 12px; margin-bottom: 10px; box-shadow: 3px 3px 0 var(--ink);
+    font-size: 13.5px;
+  }
+  .story-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .mini-btn {
+    font-family: Menlo, monospace; font-size: 11px; font-weight: 700;
+    border: 2px solid var(--ink); border-radius: 6px; padding: 3px 8px;
+    background: var(--yellow); color: var(--ink); cursor: pointer;
+  }
+
+  /* Quiz & Scenarios */
+  .q-block {
+    border: 2.5px solid var(--ink); border-radius: 14px; padding: 16px;
+    margin-bottom: 14px; background: var(--white);
+  }
+  .opt-btn {
+    display: block; width: 100%; text-align: left; margin-top: 8px;
+    padding: 10px 14px; border: 2px solid var(--ink); border-radius: 10px;
+    background: #FAF6EE; color: var(--ink); font-family: Georgia, serif; font-size: 15px; cursor: pointer;
+  }
+  .opt-btn.correct { background: var(--lime); font-weight: 700; }
+  .opt-btn.wrong { background: var(--coral); }
+  .feedback { margin-top: 8px; font-family: Menlo, monospace; font-size: 12.5px; font-weight: 700; }
+  footer {
+    text-align: center; font-family: Menlo, monospace; font-size: 12px;
+    color: #57544A; margin-top: 32px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">IT WORLD ESSENTIALS · GROUP 14 · PROJECT 2 INTERACTIVE COMPANION</div>
+  <h1>SDLC, Agile &amp; Scrum Interactive Tutorial 🧭</h1>
+  <p style="font-size:17px; max-width:840px;">
+    Companion web tutorial for Galgotias University (L&amp;T EduTech). Press Enter/Space or click cards to flip, sort the <strong>Library Seat Finder</strong> Sprint 1 Board (with a separate Product Backlog lane), try the Methodology Picker, and take the 10-question quiz!
+  </p>
+
+  <nav class="nav-pills" aria-label="Tutorial Sections">
+    <a class="btn bg-yellow" href="#flip-sdlc">1. SDLC Flip Cards</a>
+    <a class="btn bg-cyan" href="#flip-scrum">2. Scrum Events</a>
+    <a class="btn bg-lime" href="#sprint-board">3. Sprint 1 Board</a>
+    <a class="btn bg-pink" href="#scenarios">4. Pick the Methodology</a>
+    <a class="btn bg-purple" href="#quiz">5. 10-Question Quiz</a>
+  </nav>
+
+  <!-- 1. SDLC FLIP CARDS -->
+  <section id="flip-sdlc" class="card">
+    <div class="eyebrow">INTERACTIVE 1 · TRADITIONAL (WATERFALL-STYLE) SDLC</div>
+    <h2>Flip Any Phase to See Its Deliverable 🪜</h2>
+    <p style="margin-bottom:14px;">Using our illustrative <strong>Library Seat Finder</strong> campus app (6-week semester timeline; Testing &amp; Deployment are inside Implementation in this 5-phase model).</p>
+    <div class="grid-5" id="sdlcGrid"></div>
+  </section>
+
+  <!-- 2. SCRUM EVENTS FLIP CARDS -->
+  <section id="flip-scrum" class="card bg-yellow">
+    <div class="eyebrow">INTERACTIVE 2 · SCRUM GUIDE (NOV 2020)</div>
+    <h2>5 Scrum Events — Flip for Timebox &amp; Purpose 🔄</h2>
+    <div class="grid-5" id="scrumGrid"></div>
+  </section>
+
+  <!-- 3. INTERACTIVE MINI SPRINT BOARD -->
+  <section id="sprint-board" class="card">
+    <div class="eyebrow">INTERACTIVE 3 · TRY IT · LIBRARY SEAT FINDER SPRINT 1</div>
+    <h2>Sprint 1 Board + Separate Product Backlog 🛠️</h2>
+    <p style="margin-bottom:14px;">Per the 2020 Scrum Guide, only items selected for Sprint 1 belong on the Sprint Board; unselected items stay in the <strong>Product Backlog</strong>. Move Sprint 1 cards or load the worked snapshot:</p>
+    <div style="margin-bottom:14px; display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="btn bg-lime" type="button" onclick="loadWorkedBoard()">Show Worked Sprint 1 Snapshot</button>
+      <button class="btn" type="button" onclick="resetBoard()">Reset Sprint 1 to To Do</button>
+    </div>
+    <div class="grid-4">
+      <div class="board-col" style="background:#EAE4D8;"><h3 style="margin-bottom:10px;">📦 Product Backlog</h3><p style="font-size:12px; margin-bottom:10px;">Not in Sprint 1</p><div id="col-backlog"></div></div>
+      <div class="board-col"><h3 style="margin-bottom:10px;">📋 Sprint 1: To Do</h3><div id="col-todo"></div></div>
+      <div class="board-col" style="background:#FFF8D6;"><h3 style="margin-bottom:10px;">⚡ Sprint 1: Doing</h3><div id="col-doing"></div></div>
+      <div class="board-col" style="background:#E6F9E6;"><h3 style="margin-bottom:10px;">✅ Sprint 1: Done</h3><div id="col-done"></div></div>
+    </div>
+  </section>
+
+  <!-- 4. METHODOLOGY PICKER -->
+  <section id="scenarios" class="card bg-cyan">
+    <div class="eyebrow">INTERACTIVE 4 · SCENARIO CHALLENGE</div>
+    <h2>Which Methodology Is the Best Fit? 🤔</h2>
+    <div id="scenarioList"></div>
+  </section>
+
+  <!-- 5. 10-QUESTION QUIZ -->
+  <section id="quiz" class="card">
+    <div class="eyebrow">INTERACTIVE 5 · KNOWLEDGE CHECKPOINT</div>
+    <h2>10-Question Quiz (5 SDLC + 5 Agile/Scrum) 🧠</h2>
+    <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:14px;">
+      <div id="scoreBar" style="flex:1; font-family:Menlo,monospace; font-weight:700; padding:10px 14px; background:var(--yellow); border:2px solid var(--ink); border-radius:10px;">
+        Score: 0 / 0 answered (10 total)
+      </div>
+      <button class="btn bg-pink" type="button" onclick="resetQuiz()">🔄 Retake Quiz</button>
+    </div>
+    <div id="quizList"></div>
+  </section>
+
+  <footer>
+    Group 14 (Abhinav Pal, Samriddhi Srivastava, Tarun Verma, Sachin Kumar) · Galgotias University · L&amp;T EduTech<br>
+    Sources: Agile Manifesto (agilemanifesto.org) &amp; The 2020 Scrum Guide (scrumguides.org, CC BY-SA 4.0)
+  </footer>
+</div>
+
+<script>
+const sdlcData = [
+  { n: "PHASE 1", title: "Planning", color: "bg-cyan", front: "Define goals, scope, budget, and feasibility.", back: "Deliverable: Project Plan & Feasibility Report. Library App: Confirm 6-week semester timeline & campus hosting." },
+  { n: "PHASE 2", title: "Analysis", color: "bg-yellow", front: "Gather user needs and functional requirements.", back: "Deliverable: SRS Document. Library App: Student interviews identify live seat map & Quiet Zone filter." },
+  { n: "PHASE 3", title: "Design", color: "bg-pink", front: "Plan UI wireframes, database, and architecture.", back: "Deliverable: Design Blueprint & Mockups. Library App: 3-floor seat grid UI & seats database table." },
+  { n: "PHASE 4", title: "Implementation", color: "bg-lime", front: "Code, test, and deploy the working software.", back: "Deliverable: Tested & Deployed System. Library App: Build web app, run QA tests, launch on campus Wi-Fi." },
+  { n: "PHASE 5", title: "Maintenance", color: "bg-purple", front: "Fix bugs, adapt to changes, and improve.", back: "Deliverable: Updates & Patches. Library App: Fix floor-map bugs & feed lessons back into Planning." }
+];
+
+const scrumData = [
+  { n: "EVENT 1", title: "The Sprint", color: "bg-white", front: "Container for all other events (≤ 1 month).", back: "Goal: Produce a usable Increment meeting the Definition of Done every fixed-length cycle." },
+  { n: "EVENT 2", title: "Sprint Planning", color: "bg-cyan", front: "Timebox: ≤ 8 hrs (for a 1-month Sprint).", back: "Team sets the Sprint Goal and selects Product Backlog items for the Sprint Backlog." },
+  { n: "EVENT 3", title: "Daily Scrum", color: "bg-lime", front: "Timebox: 15 minutes every day (Developers).", back: "Inspects progress toward Sprint Goal & adapts daily plan. NOT a status report to a boss." },
+  { n: "EVENT 4", title: "Sprint Review", color: "bg-pink", front: "Timebox: ≤ 4 hrs (for a 1-month Sprint).", back: "Inspects the PRODUCT Increment with stakeholders and adapts the Product Backlog." },
+  { n: "EVENT 5", title: "Sprint Retro", color: "bg-purple", front: "Timebox: ≤ 3 hrs (for a 1-month Sprint).", back: "Inspects the team's PROCESS (people, tools, DoD) to improve the next Sprint." }
+];
+
+function renderFlipGrid(containerId, items) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = "";
+  items.forEach((item) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `flip-card ${item.color}`;
+    btn.setAttribute("aria-pressed", "false");
+    const draw = () => {
+      const f = btn.getAttribute("aria-pressed") === "true";
+      btn.innerHTML = `
+        <div>
+          <div class="flip-tag">${item.n}</div>
+          <div class="flip-title">${item.title}</div>
+          <div style="font-size:14px;">${f ? item.back : item.front}</div>
+        </div>
+        <div class="flip-hint">${f ? "↩ Flip back" : "👆 Flip card"}</div>`;
+    };
+    btn.onclick = () => {
+      btn.setAttribute("aria-pressed", btn.getAttribute("aria-pressed") === "true" ? "false" : "true");
+      draw();
+    };
+    draw();
+    el.appendChild(btn);
+  });
+}
+renderFlipGrid("sdlcGrid", sdlcData);
+renderFlipGrid("scrumGrid", scrumData);
+
+const backlogItems = [
+  { id: 5, text: "Add QR Check-In (queued for Sprint 2)" },
+  { id: 6, text: "Quiet Zone Filter & Mobile Polish (Sprints 2–3)" }
+];
+const initialSprint1 = [
+  { id: 1, text: "Create seats database table", col: "todo" },
+  { id: 2, text: "Build Floor 1 live seat grid UI", col: "todo" },
+  { id: 3, text: "Display live free-seat counter", col: "todo" },
+  { id: 4, text: "Add Floor 1 seat-status toggle", col: "todo" }
+];
+let stories = JSON.parse(JSON.stringify(initialSprint1));
+
+function renderBoard() {
+  const bCol = document.getElementById("col-backlog");
+  bCol.innerHTML = "";
+  backlogItems.forEach(b => {
+    const d = document.createElement("div");
+    d.className = "story";
+    d.style.background = "#FAF6EE";
+    d.innerHTML = `<strong>#${b.id}</strong> ${b.text}`;
+    bCol.appendChild(d);
+  });
+  ["todo", "doing", "done"].forEach(c => document.getElementById("col-" + c).innerHTML = "");
+  stories.forEach(s => {
+    const div = document.createElement("div");
+    div.className = "story";
+    div.innerHTML = `<div><strong>#${s.id}</strong> ${s.text}</div>
+      <div class="story-actions">
+        ${s.col !== "todo" ? `<button type="button" class="mini-btn" onclick="moveStory(${s.id},'todo')">← To Do</button>` : ""}
+        ${s.col !== "doing" ? `<button type="button" class="mini-btn" style="background:var(--cyan)" onclick="moveStory(${s.id},'doing')">⚡ Doing</button>` : ""}
+        ${s.col !== "done" ? `<button type="button" class="mini-btn" style="background:var(--lime)" onclick="moveStory(${s.id},'done')">✓ Done</button>` : ""}
+      </div>`;
+    document.getElementById("col-" + s.col).appendChild(div);
+  });
+}
+function moveStory(id, col) { stories.find(s => s.id === id).col = col; renderBoard(); }
+function resetBoard() { stories = JSON.parse(JSON.stringify(initialSprint1)); renderBoard(); }
+function loadWorkedBoard() {
+  stories = [
+    { id: 4, text: "Add Floor 1 seat-status toggle", col: "todo" },
+    { id: 3, text: "Display live free-seat counter", col: "doing" },
+    { id: 1, text: "Create seats database table", col: "done" },
+    { id: 2, text: "Build Floor 1 live seat grid UI", col: "done" }
+  ];
+  renderBoard();
+}
+renderBoard();
+
+const scenarios = [
+  { q: "Scenario 1: Hospital pacemaker firmware with fixed safety specs audited upfront.", ans: "Traditional SDLC", reason: "Fixed, safety-critical requirements and strict regulatory sign-offs make traditional sequential phases the best fit (though regulated teams may still blend practices)." },
+  { q: "Scenario 2: A campus startup building a student club-events app where features change after student feedback.", ans: "Agile / Scrum", reason: "Evolving requirements benefit from short Sprints, Sprint Reviews, and frequent usable Increments." },
+  { q: "Scenario 3: A fixed-budget university payroll migration with legally mandated tax formulas.", ans: "Traditional SDLC", reason: "Clear, stable legal rules and a fixed contract scope make upfront Design and structured sign-off the best fit." }
+];
+const sList = document.getElementById("scenarioList");
+scenarios.forEach((sc, i) => {
+  const box = document.createElement("div");
+  box.className = "q-block";
+  box.innerHTML = `<div style="font-weight:700; margin-bottom:8px;">${sc.q}</div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <button type="button" class="btn bg-yellow" onclick="checkScenario(${i},'Traditional SDLC')">Traditional SDLC</button>
+      <button type="button" class="btn bg-lime" onclick="checkScenario(${i},'Agile / Scrum')">Agile / Scrum</button>
+    </div>
+    <div class="feedback" id="sc-fb-${i}"></div>`;
+  sList.appendChild(box);
+});
+function checkScenario(i, pick) {
+  const sc = scenarios[i];
+  const fb = document.getElementById("sc-fb-" + i);
+  const ok = pick === sc.ans;
+  fb.textContent = (ok ? "✅ Spot on! " : "💡 Best fit is " + sc.ans + ". ") + sc.reason;
+  fb.style.color = ok ? "#14532D" : "#881337";
+}
+
+const quizData = [
+  { q: "1. What is the correct order of the 5 traditional SDLC phases in this tutorial?", opts: ["Planning → Design → Analysis → Implementation → Maintenance", "Planning → Analysis → Design → Implementation → Maintenance", "Analysis → Planning → Implementation → Design → Maintenance"], ans: 1, exp: "Planning comes first, followed by Analysis, Design, Implementation, and Maintenance." },
+  { q: "2. Which phase produces UI wireframes and database architecture?", opts: ["Analysis", "Design", "Maintenance"], ans: 1, exp: "Design translates requirements into system architecture, database schemas, and UI mockups." },
+  { q: "3. Why is SDLC called a 'Cycle' instead of a one-way line?", opts: ["Maintenance feedback loops back into Planning for future versions", "Developers repeat coding 5 times", "Because it only runs in Scrum"], ans: 0, exp: "Real software evolves—lessons and bugs in Maintenance feed into new Planning cycles." },
+  { q: "4. In our 5-phase SDLC model, where do coding, testing, and deployment live?", opts: ["Analysis", "Design", "Implementation"], ans: 2, exp: "In this 5-phase model, Implementation covers building, testing, and deploying the system." },
+  { q: "5. When is a traditional (waterfall-style) SDLC usually the best fit?", opts: ["When requirements change every week", "When requirements are stable, clear, and heavily regulated", "When no documentation is allowed"], ans: 1, exp: "Stable, regulated projects benefit from thorough upfront analysis and design." },
+  { q: "6. How are Agile and Scrum related?", opts: ["They are exact synonyms", "Agile is a mindset; Scrum is one Agile framework", "Scrum is a traditional waterfall model"], ans: 1, exp: "Agile is a set of values and principles; Scrum (alongside Kanban & XP) is one framework." },
+  { q: "7. According to the 2020 Scrum Guide, who makes up a Scrum Team?", opts: ["Project Manager, Tech Lead, and QA", "Product Owner, Scrum Master, and Developers", "CEO, Scrum Master, and Programmers only"], ans: 1, exp: "The 2020 Scrum Guide defines 3 accountabilities: Product Owner, Scrum Master, and Developers." },
+  { q: "8. What is the difference between Sprint Review and Sprint Retrospective?", opts: ["Review inspects the PRODUCT; Retrospective improves the PROCESS", "Review is daily; Retrospective is yearly", "They are the same meeting"], ans: 0, exp: "Sprint Review inspects the usable Increment; Sprint Retrospective focuses on team process." },
+  { q: "9. Which artifact has the 'Definition of Done' as its commitment?", opts: ["Product Backlog", "Sprint Backlog", "Increment"], ans: 2, exp: "Product Backlog → Product Goal; Sprint Backlog → Sprint Goal; Increment → Definition of Done." },
+  { q: "10. What is the timebox and purpose of the Daily Scrum?", opts: ["15 minutes for Developers to inspect progress & adapt the plan", "30 minutes to report status to the Product Owner", "15 minutes to write new code"], ans: 0, exp: "It is a 15-minute event for Developers—not a status report to a boss." }
+];
+
+let answered = new Set(), score = 0;
+function renderQuiz() {
+  answered = new Set(); score = 0;
+  document.getElementById("scoreBar").textContent = `Score: 0 / 0 answered (${quizData.length} total)`;
+  const qList = document.getElementById("quizList");
+  qList.innerHTML = "";
+  quizData.forEach((item, qi) => {
+    const box = document.createElement("div");
+    box.className = "q-block";
+    let html = `<div style="font-weight:700; margin-bottom:6px;">${item.q}</div>`;
+    item.opts.forEach((opt, oi) => {
+      html += `<button type="button" class="opt-btn" onclick="answerQ(${qi},${oi},this)">${opt}</button>`;
+    });
+    html += `<div class="feedback" id="q-fb-${qi}"></div>`;
+    box.innerHTML = html;
+    qList.appendChild(box);
+  });
+}
+function answerQ(qi, oi, btn) {
+  const item = quizData[qi];
+  const parent = btn.parentElement;
+  if (answered.has(qi)) return;
+  answered.add(qi);
+  const ok = oi === item.ans;
+  if (ok) score++;
+  btn.classList.add(ok ? "correct" : "wrong");
+  if (!ok) parent.querySelectorAll(".opt-btn")[item.ans].classList.add("correct");
+  document.getElementById("q-fb-" + qi).textContent = (ok ? "✅ Correct! " : "❌ Not quite. ") + item.exp;
+  document.getElementById("scoreBar").textContent = `Score: ${score} / ${answered.size} answered (${quizData.length} total)`;
+}
+function resetQuiz() { renderQuiz(); }
+renderQuiz();
+</script>
+</body>
+</html>
