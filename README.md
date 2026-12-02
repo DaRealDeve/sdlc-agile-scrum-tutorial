@@ -6,11 +6,11 @@ An interactive, mobile-friendly introduction to the Systems Development Life Cyc
 [![CSS3](https://img.shields.io/badge/CSS3-ready-1572B6?logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
 [![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=111111)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 [![WCAG AA Contrast](https://img.shields.io/badge/WCAG-AA%20contrast%20checked-1f6feb)](#accessibility)
-[![Live Demo](https://img.shields.io/badge/GitHub%20Pages-Live%20Demo-2ea44f?logo=githubpages)](https://drealdeve.github.io/sdlc-agile-scrum-tutorial/)
+[![Live Demo](https://img.shields.io/badge/GitHub%20Pages-Live%20Demo-2ea44f?logo=githubpages)](https://darealdeve.github.io/sdlc-agile-scrum-tutorial/)
 
 ## Live Interactive Tutorial
 
-**[Open the SDLC, Agile & Scrum tutorial](https://drealdeve.github.io/sdlc-agile-scrum-tutorial/)**
+**[Open the SDLC, Agile & Scrum tutorial](https://darealdeve.github.io/sdlc-agile-scrum-tutorial/)**
 
 ## Download the companion PDF
 
