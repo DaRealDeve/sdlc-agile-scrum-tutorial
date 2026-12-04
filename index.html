@@ -124,16 +124,17 @@
   </p>
 
   <nav class="nav-pills" aria-label="Tutorial Sections">
-    <a class="btn bg-yellow" href="#flip-sdlc">1. SDLC Flip Cards</a>
+    <a class="btn bg-yellow" href="#flip-sdlc">👉 Start Here: 1. SDLC Flip Cards</a>
     <a class="btn bg-cyan" href="#flip-scrum">2. Scrum Events</a>
     <a class="btn bg-lime" href="#sprint-board">3. Sprint 1 Board</a>
     <a class="btn bg-pink" href="#scenarios">4. Pick the Methodology</a>
     <a class="btn bg-purple" href="#quiz">5. 10-Question Quiz</a>
+    <a class="btn" href="#glossary">6. Glossary</a>
   </nav>
 
   <!-- 1. SDLC FLIP CARDS -->
   <section id="flip-sdlc" class="card">
-    <div class="eyebrow">INTERACTIVE 1 · TRADITIONAL (WATERFALL-STYLE) SDLC</div>
+    <div class="eyebrow">👉 START HERE · INTERACTIVE 1 · TRADITIONAL (WATERFALL-STYLE) SDLC</div>
     <h2>Flip Any Phase to See Its Deliverable 🪜</h2>
     <p style="margin-bottom:14px;">Using our illustrative <strong>Library Seat Finder</strong> campus app (6-week semester timeline; Testing &amp; Deployment are inside Implementation in this 5-phase model).</p>
     <div class="grid-5" id="sdlcGrid"></div>
@@ -143,23 +144,37 @@
   <section id="flip-scrum" class="card bg-yellow">
     <div class="eyebrow">INTERACTIVE 2 · SCRUM GUIDE (NOV 2020)</div>
     <h2>5 Scrum Events — Flip for Timebox &amp; Purpose 🔄</h2>
-    <div class="grid-5" id="scrumGrid"></div>
+        <div class="grid-5" id="scrumGrid"></div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; margin-top:16px;">
+      <div style="background:#FFFFFF; border:2.5px solid #14162B; border-radius:12px; padding:12px 14px; box-shadow:3px 3px 0 #14162B;">
+        <div class="eyebrow" style="margin-bottom:4px;">🔍 SPRINT REVIEW = PRODUCT</div>
+        <div style="font-size:14px;">Inspect the <strong>working Increment</strong> with stakeholders and adapt the Product Backlog.</div>
+      </div>
+      <div style="background:#FFFFFF; border:2.5px solid #14162B; border-radius:12px; padding:12px 14px; box-shadow:3px 3px 0 #14162B;">
+        <div class="eyebrow" style="margin-bottom:4px;">🔧 SPRINT RETROSPECTIVE = PROCESS</div>
+        <div style="font-size:14px;">Inspect <strong>how the team worked</strong> (tools, collaboration, DoD) to improve the next Sprint.</div>
+      </div>
+    </div>
   </section>
 
   <!-- 3. INTERACTIVE MINI SPRINT BOARD -->
   <section id="sprint-board" class="card">
     <div class="eyebrow">INTERACTIVE 3 · TRY IT · LIBRARY SEAT FINDER SPRINT 1</div>
     <h2>Sprint 1 Board + Separate Product Backlog 🛠️</h2>
+    <div style="background:#FFE047; border:2.5px solid #14162B; border-radius:12px; padding:12px 14px; margin-bottom:14px; box-shadow:3px 3px 0 #14162B; font-size:14.5px;">
+      <strong>🎯 What is a Sprint Goal?</strong> A single clear objective the team commits to delivering by the end of the Sprint.<br>
+      <strong>Sprint 1 Goal:</strong> <em>Deliver a usable Floor 1 live seat viewer + free-seat counter by Day 10.</em>
+    </div>
     <p style="margin-bottom:14px;">Per the 2020 Scrum Guide, only items selected for Sprint 1 belong on the Sprint Board; unselected items stay in the <strong>Product Backlog</strong>. Move Sprint 1 cards or load the worked snapshot:</p>
     <div style="margin-bottom:14px; display:flex; gap:10px; flex-wrap:wrap;">
       <button class="btn bg-lime" type="button" onclick="loadWorkedBoard()">Show Worked Sprint 1 Snapshot</button>
       <button class="btn" type="button" onclick="resetBoard()">Reset Sprint 1 to To Do</button>
     </div>
     <div class="grid-4">
-      <div class="board-col" style="background:#EAE4D8;"><h3 style="margin-bottom:10px;">📦 Product Backlog</h3><p style="font-size:12px; margin-bottom:10px;">Not in Sprint 1</p><div id="col-backlog"></div></div>
-      <div class="board-col"><h3 style="margin-bottom:10px;">📋 Sprint 1: To Do</h3><div id="col-todo"></div></div>
-      <div class="board-col" style="background:#FFF8D6;"><h3 style="margin-bottom:10px;">⚡ Sprint 1: Doing</h3><div id="col-doing"></div></div>
-      <div class="board-col" style="background:#E6F9E6;"><h3 style="margin-bottom:10px;">✅ Sprint 1: Done</h3><div id="col-done"></div></div>
+      <div class="board-col" style="background:#EAE4D8; border-top:8px solid #8F1C5E;"><h3 style="margin-bottom:6px; font-size:16px;">📦 Product Backlog</h3><p style="font-family:Menlo,monospace; font-size:11px; margin-bottom:10px; color:#8F1C5E; font-weight:700;">NOT IN SPRINT 1</p><div id="col-backlog"></div></div>
+      <div class="board-col" style="border-top:8px solid #14162B;"><h3 style="margin-bottom:10px; font-size:16px;">📋 Sprint 1: To Do</h3><div id="col-todo"></div></div>
+      <div class="board-col" style="background:#FFF8D6; border-top:8px solid #EAB308;"><h3 style="margin-bottom:10px; font-size:16px;">⚡ Sprint 1: Doing</h3><div id="col-doing"></div></div>
+      <div class="board-col" style="background:#E6F9E6; border-top:8px solid #22C55E;"><h3 style="margin-bottom:10px; font-size:16px;">✅ Sprint 1: Done</h3><div id="col-done"></div></div>
     </div>
   </section>
 
@@ -175,12 +190,26 @@
     <div class="eyebrow">INTERACTIVE 5 · KNOWLEDGE CHECKPOINT</div>
     <h2>10-Question Quiz (5 SDLC + 5 Agile/Scrum) 🧠</h2>
     <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:14px;">
-      <div id="scoreBar" style="flex:1; font-family:Menlo,monospace; font-weight:700; padding:10px 14px; background:var(--yellow); border:2px solid var(--ink); border-radius:10px;">
+      <div id="scoreBar" aria-live="polite" style="flex:1; font-family:Menlo,monospace; font-weight:700; padding:10px 14px; background:var(--yellow); border:2px solid var(--ink); border-radius:10px;">
         Score: 0 / 0 answered (10 total)
       </div>
       <button class="btn bg-pink" type="button" onclick="resetQuiz()">🔄 Retake Quiz</button>
     </div>
     <div id="quizList"></div>
+  </section>
+
+  <!-- 6. MINI SCRUM GLOSSARY (Added from classmate feedback) -->
+  <section id="glossary" class="card bg-purple">
+    <div class="eyebrow" style="color:#14162B;">QUICK REFERENCE · ADDED FROM STUDENT FEEDBACK</div>
+    <h2>Mini Scrum &amp; SDLC Glossary 📖</h2>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px;">
+      <div class="story"><strong>Product Backlog:</strong> Ordered master list of everything needed for the product.</div>
+      <div class="story"><strong>Sprint Backlog:</strong> Items selected for the current Sprint plus the Developers' plan.</div>
+      <div class="story"><strong>Increment:</strong> A usable, tested stepping stone toward the Product Goal.</div>
+      <div class="story"><strong>Developers:</strong> Everyone building the Increment (coders, designers, testers alike).</div>
+      <div class="story"><strong>Definition of Done:</strong> Shared quality checklist every Increment must meet.</div>
+      <div class="story"><strong>Timebox:</strong> Fixed maximum duration for a Scrum event (e.g., 15 min Daily Scrum).</div>
+    </div>
   </section>
 
   <footer>
@@ -297,7 +326,7 @@ scenarios.forEach((sc, i) => {
       <button type="button" class="btn bg-yellow" onclick="checkScenario(${i},'Traditional SDLC')">Traditional SDLC</button>
       <button type="button" class="btn bg-lime" onclick="checkScenario(${i},'Agile / Scrum')">Agile / Scrum</button>
     </div>
-    <div class="feedback" id="sc-fb-${i}"></div>`;
+    <div class="feedback" aria-live="polite" id="sc-fb-${i}"></div>`;
   sList.appendChild(box);
 });
 function checkScenario(i, pick) {
@@ -334,7 +363,7 @@ function renderQuiz() {
     item.opts.forEach((opt, oi) => {
       html += `<button type="button" class="opt-btn" onclick="answerQ(${qi},${oi},this)">${opt}</button>`;
     });
-    html += `<div class="feedback" id="q-fb-${qi}"></div>`;
+    html += `<div class="feedback" aria-live="polite" id="q-fb-${qi}" aria-live="polite"></div>`;
     box.innerHTML = html;
     qList.appendChild(box);
   });
